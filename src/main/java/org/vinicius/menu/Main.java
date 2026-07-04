@@ -39,11 +39,20 @@ public class Main {
 
             switch (opcao) {
                 case 1:
+
                     System.out.println("Informe o titulo");
                     String titulo = teclado.nextLine();
+                    if(titulo.isBlank()) {
+                        System.out.println("Titulo não pode esta vázio");
+                        break;
+                    }
 
                     System.out.println("Informe a descrição");
                     String descricao = teclado.nextLine();
+                    if(descricao.isBlank()){
+                        System.out.println("Informe uma descrição para esta tarefa");
+                        break;
+                    }
 
                     Tarefa novaTarefa = new Tarefa(titulo, descricao);
                     tarefaDAO.salvarTarefa(novaTarefa);
