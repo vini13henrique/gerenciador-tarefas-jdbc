@@ -149,9 +149,19 @@ public class Main {
                     tarefaDAO.atualizarTarefa(tarefaAtualizar);
                     break;
                 case 5:
-                    System.out.println("Informe o Id da tarefa que deseja deletar?");
-                    Long idDeletar = teclado.nextLong();
-                    teclado.nextLine();
+                    Long idDeletar;
+                    try {
+                        System.out.println("Informe o Id da tarefa que deseja deletar?");
+                         idDeletar = teclado.nextLong();
+                        teclado.nextLine();
+
+                    } catch (InputMismatchException e) {
+                        System.out.println("Erro: Informe apenas numeros ");
+                        teclado.nextLine();
+                        continue;
+                    }
+
+
 
                     tarefaDAO.deletarTarefaPorId(idDeletar);
 
