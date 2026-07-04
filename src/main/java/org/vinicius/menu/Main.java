@@ -42,14 +42,14 @@ public class Main {
 
                     System.out.println("Informe o titulo");
                     String titulo = teclado.nextLine();
-                    if(titulo.isBlank()) {
+                    if (titulo.isBlank()) {
                         System.out.println("Titulo não pode esta vázio");
                         break;
                     }
 
                     System.out.println("Informe a descrição");
                     String descricao = teclado.nextLine();
-                    if(descricao.isBlank()){
+                    if (descricao.isBlank()) {
                         System.out.println("Informe uma descrição para esta tarefa");
                         break;
                     }
@@ -64,18 +64,26 @@ public class Main {
                         System.out.println("Nenhuma tarefa cadastrada");
                     } else {
 
-                        System.out.println("Lista de tarefas");
+                        System.out.println("Tarefas cadastradas");
                         for (Tarefa tarefa : tarefas) {
                             System.out.println(tarefa);
+                            System.out.println("----------------");
                         }
 
                     }
 
                     break;
                 case 3:
-                    System.out.println("Informe o Id da tarefa");
-                    Long idBusca = teclado.nextLong();
-                    teclado.nextLine();
+                    Long idBusca;
+                    try {
+                        System.out.println("Informe o Id da tarefa");
+                        idBusca = teclado.nextLong();
+                        teclado.nextLine();
+                    } catch (InputMismatchException e) {
+                        System.out.println("Erro: Informe apenas numeros ");
+                        teclado.nextLine();
+                        continue;
+                    }
 
                     Tarefa tarefaEncontrada = tarefaDAO.buscaPorId(idBusca);
 
