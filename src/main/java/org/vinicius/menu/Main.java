@@ -94,9 +94,16 @@ public class Main {
                     }
                     break;
                 case 4:
-                    System.out.println("Informe o Id da tarefa");
-                    Long idAtualizar = teclado.nextLong();
-                    teclado.nextLine();
+                    long idAtualizar;
+                    try {
+                        System.out.println("Informe o Id da tarefa");
+                        idAtualizar = teclado.nextLong();
+                        teclado.nextLine();
+                    } catch (InputMismatchException e) {
+                        System.out.println("Erro: Informe apenas numeros ");
+                        teclado.nextLine();
+                        continue;
+                    }
 
                     Tarefa tarefaAtualizar = tarefaDAO.buscaPorId(idAtualizar);
 
@@ -107,13 +114,32 @@ public class Main {
 
                         System.out.println("Informe o novo titulo");
                         String novoTitulo = teclado.nextLine();
+                        if (novoTitulo.isBlank()) {
+                            System.out.println("Titulo não pode estar vázio");
+                            break;
+                        }
 
                         System.out.println("Informe a nova descrição");
                         String novaDescricao = teclado.nextLine();
+                        if (novaDescricao.isBlank()) {
+                            System.out.println("Descrição nao pode estar vázia");
+                            break;
+                        }
 
-                        System.out.println("Tarefa está concluida ou não ? - (true ou false)");
-                        boolean concluida = teclado.nextBoolean();
+                        System.out.println("Tarefa está concluida ou não ? - (1 para concluido ou 2 para não concluido)");
+                        int concluidaOuNao = teclado.nextInt();
                         teclado.nextLine();
+                        boolean concluida= false;
+                        if (concluidaOuNao == 1) {
+                           concluida=true;
+                            System.out.println("Tarefa concluida");
+                        }else if (concluidaOuNao==2){
+                            concluida=false;
+                            System.out.println("Tarefa não concluida");
+                        }else {
+                            System.out.println("Opçao inválida");
+                            break;
+                        }
 
                         tarefaAtualizar.setTitulo(novoTitulo);
                         tarefaAtualizar.setDescricao(novaDescricao);
